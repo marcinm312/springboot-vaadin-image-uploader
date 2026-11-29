@@ -24,7 +24,7 @@ public class UserDetailsServiceImpl implements UserDetailsService {
 		log.info("Loading user: {}", userName);
 		Optional<UserEntity> optionalUser = userRepo.findByUsername(userName);
 		if (optionalUser.isEmpty()) {
-			log.error("User {} not found!", userName);
+			log.warn("User {} not found!", userName);
 			throw new UsernameNotFoundException(String.format("User %s not found", userName));
 		}
 		return optionalUser.get();

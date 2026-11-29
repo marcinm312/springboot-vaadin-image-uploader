@@ -51,7 +51,7 @@ public class MailChangeTokenGui extends VerticalLayout {
 				paragraph = new Paragraph("Your new email address: " + updatedUser.getEmail());
 				add(logoutAnchor, h1, paragraph, galleryAnchor);
 			} catch (TokenNotFoundException exc) {
-				log.error("Error while confirming mail change: {}", exc.getMessage());
+				log.warn("Error while confirming mail change: {}", exc.getMessage());
 				h1 = new H1(exc.getMessage());
 				add(logoutAnchor, h1, galleryAnchor);
 			}
