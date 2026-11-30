@@ -111,7 +111,7 @@ public class UserService {
 		log.info("Token value = {}", tokenValue);
 		Optional<ActivationTokenEntity> optionalToken = activationTokenRepo.findByValue(tokenValue);
 		if (optionalToken.isEmpty()) {
-			log.error("Token with value: {} not found!", tokenValue);
+			log.warn("Activation token with value: {} not found!", tokenValue);
 			throw new TokenNotFoundException();
 		}
 		ActivationTokenEntity token = optionalToken.get();
@@ -131,6 +131,7 @@ public class UserService {
 		log.info("Token value = {}, userName={}", tokenValue, userName);
 		Optional<MailChangeTokenEntity> optionalToken = mailChangeTokenRepo.findByValueAndUsername(tokenValue, userName);
 		if (optionalToken.isEmpty()) {
+			log.warn("Mail change token with value: {} not found!", tokenValue);
 			throw new TokenNotFoundException();
 		}
 		MailChangeTokenEntity token = optionalToken.get();
